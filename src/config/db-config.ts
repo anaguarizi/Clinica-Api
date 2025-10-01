@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
+import { ConsultaEntity } from 'src/consulta/entities/consulta.entity';
 import { UsuarioEntity } from 'src/usuario/entities/usuario.entity';
 
 export function dbConfig(configService: ConfigService): TypeOrmModuleOptions {
@@ -10,7 +11,7 @@ export function dbConfig(configService: ConfigService): TypeOrmModuleOptions {
     username: configService.get<string>('DB_USERNAME'),
     password: configService.get<string>('DB_PASSWORD'),
     database: configService.get<string>('DB_NAME'),
-    entities: [UsuarioEntity],
+    entities: [UsuarioEntity, ConsultaEntity],
     synchronize: true,
   };
 }

@@ -40,7 +40,19 @@ export class ConsultaService {
     return consultas;
   }
 
-  async findOne(id: number): Promise<ConsultaEntity> {
+  async findPacienteConsultas(idPaciente: number): Promise<ConsultaEntity[]> {
+    return await this._consultaRepository.findBy({
+      idPaciente: idPaciente,
+    });
+  }
+
+  async findMedicoConsultas(idMedico: number): Promise<ConsultaEntity[]> {
+    return await this._consultaRepository.findBy({
+      idMedico: idMedico,
+    });
+  }
+
+  async findOneById(id: number): Promise<ConsultaEntity> {
     const consulta = await this._consultaRepository.findOneBy({ id: id });
     if (!consulta) {
       throw new HttpException('Consulta não encontrada', HttpStatus.NOT_FOUND);
@@ -52,12 +64,12 @@ export class ConsultaService {
     id: number,
     updateConsultaDto: UpdateConsultaDto,
   ): Promise<UpdateResult> {
-    await this.findOne(id);
+    await this.findOneById(id);
     return await this._consultaRepository.update(id, updateConsultaDto);
   }
 
   async remove(id: number): Promise<void> {
-    await this.findOne(id);
+    await this.findOneById(id);
     await this._consultaRepository.delete(id);
   }
 }

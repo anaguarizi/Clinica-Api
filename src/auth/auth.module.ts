@@ -4,6 +4,7 @@ import { PassportModule } from '@nestjs/passport';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './jwt.strategy';
+import { UsuarioModule } from 'src/usuario/usuario.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { JwtStrategy } from './jwt.strategy';
       secret: 'secretkeyclinicapi',
       signOptions: { expiresIn: '1h' }, // token expira em 1h
     }),
+    UsuarioModule,
   ],
   providers: [AuthService, JwtStrategy],
   controllers: [AuthController],

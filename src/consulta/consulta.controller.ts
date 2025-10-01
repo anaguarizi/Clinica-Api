@@ -6,13 +6,16 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
 } from '@nestjs/common';
 import { ConsultaService } from './consulta.service';
 import { CreateConsultaDto } from './dto/create-consulta.dto';
 import { UpdateConsultaDto } from './dto/update-consulta.dto';
 import { ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from 'src/auth/guards/jwt.guard';
 
 @ApiTags('Consultas')
+@UseGuards(JwtAuthGuard)
 @Controller('consulta')
 export class ConsultaController {
   constructor(private readonly consultaService: ConsultaService) {}
@@ -29,7 +32,7 @@ export class ConsultaController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.consultaService.findOne(+id);
+    return this.consultaService.findOneById(+id);
   }
 
   @Patch(':id')
